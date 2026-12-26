@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T5TQLG3Q');</script>
+<!-- End Google Tag Manager -->
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WY50SEFW2W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WY50SEFW2W');
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Strong Password Generator (Random &amp; Secure) | The Nest Tools</title>
+<meta name="description" content="Strong password generator: random passwords of 6 to 128 characters made in your browser, with entropy, crack time, bulk mode and a phrase-based option.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://thenesttools.com/password-generator/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thenesttools.com/password-generator/">
+<meta property="og:title" content="Strong Password Generator (Random &amp; Secure) | The Nest Tools">
+<meta property="og:description" content="Strong password generator: random passwords of 6 to 128 characters made in your browser, with entropy, crack time, bulk mode and a phrase-based option.">
+<meta property="og:site_name" content="The Nest Tools">
+<meta property="og:image" content="https://thenesttools.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thenesttools.com/og-image.jpg">
+<meta name="twitter:title" content="Strong Password Generator (Random &amp; Secure) | The Nest Tools">
+<meta name="twitter:description" content="Strong password generator: random passwords of 6 to 128 characters made in your browser, with entropy, crack time, bulk mode and a phrase-based option.">
+<script>(function(){const d=localStorage.getItem('nestDark');if(d==='1'){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap"></noscript>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#D42E25;--primary-dark:#B9241C;--primary-light:#FFF1F0;--primary-border:#FFD1CC;
+  --gray-50:#F4F4F0;--gray-100:#EAEAE5;--gray-200:#D9D9D2;--gray-400:#8A8A82;--gray-500:#65655d;--gray-600:#47473f;--gray-900:#0A0A0A;
+  --radius:4px;--radius-sm:3px;
+  --display:'Anton',Impact,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --font:'Work Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+h1,h2,.card-header h2{font-family:var(--display);letter-spacing:.01em}
+.pw-output,.custom-result,.stat-val,.length-val,.bulk-output{font-family:var(--mono)}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--gray-50);color:var(--gray-900);min-height:100vh}
+[data-theme=dark] body{background:#0A0A0A;color:var(--gray-200)}
+
+/* NAV */
+.site-nav{background:#0A0A0A;padding:0 16px;position:sticky;top:0;z-index:300;box-shadow:0 2px 20px rgba(0,0,0,.25)}
+.nav-inner-top{max-width:1100px;margin:0 auto;display:flex;align-items:center;height:52px;gap:10px}
+.nav-brand-a{display:flex;align-items:center;gap:8px;text-decoration:none;flex-shrink:0}
+.nav-brand-ic{width:30px;height:30px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:16px}
+.nav-brand-nm{font-size:1rem;font-weight:800;color:white;letter-spacing:-.3px}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:auto}
+.nav-link{padding:6px 10px;border-radius:6px;font-size:.8rem;font-weight:600;color:rgba(255,255,255,.7);text-decoration:none;transition:all .15s;white-space:nowrap}
+.nav-link:hover{color:white;background:rgba(255,255,255,.12)}
+.nav-dark{width:34px;height:34px;border:none;background:rgba(255,255,255,.1);border-radius:7px;cursor:pointer;font-size:15px;color:white;display:flex;align-items:center;justify-content:center;transition:background .15s;flex-shrink:0}
+.nav-dark:hover{background:rgba(255,255,255,.2)}
+.nav-hamburger{display:none;width:34px;height:34px;border:none;background:rgba(255,255,255,.1);border-radius:7px;cursor:pointer;font-size:18px;color:white;align-items:center;justify-content:center;margin-left:8px}
+.top-nav{background:var(--gray-50);border-bottom:1px solid var(--gray-200);padding:0 16px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.top-nav::-webkit-scrollbar{display:none}
+.top-nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:2px;height:44px;min-width:max-content}
+.tnav-link{display:inline-flex;align-items:center;gap:5px;height:44px;padding:0 14px;font-size:.82rem;font-weight:500;text-decoration:none;color:var(--gray-600);transition:all .15s;white-space:nowrap;background:none;border:none;border-bottom:2px solid transparent;font-family:inherit;cursor:pointer;flex-shrink:0}
+.tnav-link:hover{color:var(--gray-900);background:var(--gray-100)}
+.tnav-link.active{color:var(--primary-dark);background:var(--primary-light);border-bottom:2px solid var(--primary);font-weight:700;border-radius:6px 6px 0 0}
+[data-theme=dark] .top-nav{background:#0A0A0A;border-bottom-color:#242422}
+[data-theme=dark] .tnav-link{color:#8A8A82}
+[data-theme=dark] .tnav-link:hover{color:#F4F4F0;background:#1A1A17}
+[data-theme=dark] .tnav-link.active{color:#FF6B61;background:rgba(229,52,43,.14);border-bottom-color:var(--primary)}
+@media(max-width:640px){
+  .nav-links{display:none;position:absolute;top:52px;left:0;right:0;background:#0A0A0A;flex-direction:column;padding:8px 16px 14px;gap:4px;border-bottom:1px solid rgba(255,255,255,.08);z-index:299}
+  .nav-links.open{display:flex}
+  .nav-hamburger{display:flex}
+}
+
+/* HERO */
+.hero{background:#0A0A0A;color:#F4F4F0;padding:40px 16px 34px;text-align:center;width:100%;position:relative;overflow:hidden}
+.hero::before{content:'PW';position:absolute;top:-.35em;right:-.05em;font-family:var(--display);font-size:min(40vw,220px);color:#F4F4F0;opacity:.045;line-height:1;pointer-events:none;user-select:none}
+.hero-inner{position:relative;max-width:600px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:transparent;border:none;color:var(--primary);padding:0;border-radius:0;font-family:var(--mono);font-size:.72rem;font-weight:600;margin-bottom:14px;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-family:var(--display);font-size:clamp(1.9rem,6vw,3rem);font-weight:400;letter-spacing:0;text-transform:uppercase;color:#F4F4F0;margin-bottom:10px}
+.hero p{color:#B9B9B3;font-size:clamp(.9rem,3vw,1.05rem);max-width:480px;margin:0 auto;line-height:1.6}
+
+/* LAYOUT */
+.main-wrap{max-width:760px;margin:0 auto;padding:32px 16px 48px}
+
+/* CARD */
+.card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);box-shadow:0 1px 8px rgba(0,0,0,.06);margin-bottom:24px;overflow:hidden}
+[data-theme=dark] .card{background:#131311;border-color:#242422}
+.card-header{background:var(--primary-light);padding:14px 20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--primary-border)}
+.card-header h2{font-size:1rem;font-weight:700;color:var(--primary-dark);letter-spacing:-.2px}
+[data-theme=dark] .card-header{background:rgba(229,52,43,.14);border-bottom-color:#242422}
+[data-theme=dark] .card-header h2{color:#FF6B61}
+.card-body{padding:24px 20px}
+
+/* PASSWORD OUTPUT */
+.pw-output-wrap{position:relative;margin-bottom:20px}
+.pw-output{width:100%;min-height:64px;padding:14px 52px 14px 16px;font-size:1.15rem;font-weight:600;background:var(--gray-50);border:2px solid var(--primary-border);border-radius:var(--radius-sm);color:var(--gray-900);word-break:break-all;line-height:1.5;resize:none;outline:none;cursor:default;letter-spacing:.03em}
+[data-theme=dark] .pw-output{background:#0A0A0A;border-color:#242422;color:var(--gray-200)}
+.btn-copy{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:36px;height:36px;background:var(--primary);border:none;border-radius:var(--radius-sm);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;transition:background .15s;flex-shrink:0}
+.btn-copy:hover{background:var(--primary-dark)}
+.btn-copy.copied{background:#16a34a}
+
+/* STRENGTH BAR */
+.strength-wrap{margin-bottom:20px}
+.strength-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:.82rem;color:var(--gray-600);font-weight:500}
+[data-theme=dark] .strength-label{color:#8A8A82}
+.strength-label span:last-child{font-weight:700;font-size:.88rem}
+.strength-bar-track{height:8px;background:var(--gray-200);border-radius:99px;overflow:hidden}
+[data-theme=dark] .strength-bar-track{background:#242422}
+.strength-bar-fill{height:100%;border-radius:99px;transition:width .35s ease,background .35s ease;width:0%}
+
+/* CONTROLS */
+.length-row{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.length-row label{font-size:.88rem;font-weight:600;color:var(--gray-600);white-space:nowrap;min-width:100px}
+[data-theme=dark] .length-row label{color:#B9B9B3}
+.length-row input[type=range]{flex:1;accent-color:var(--primary);cursor:pointer;height:6px}
+.length-val{min-width:38px;text-align:center;font-size:1rem;font-weight:700;color:var(--primary-dark);background:var(--primary-light);border-radius:var(--radius-sm);padding:3px 8px;border:1px solid var(--primary-border)}
+[data-theme=dark] .length-val{background:rgba(229,52,43,.15);border-color:var(--primary);color:#FF6B61}
+
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+@media(max-width:480px){.options-grid{grid-template-columns:1fr}}
+.opt-item{display:flex;align-items:center;gap:10px;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:11px 14px;cursor:pointer;transition:border-color .15s,background .15s;user-select:none}
+[data-theme=dark] .opt-item{background:#0A0A0A;border-color:#242422}
+.opt-item:hover{border-color:var(--primary);background:var(--primary-light)}
+[data-theme=dark] .opt-item:hover{background:rgba(229,52,43,.1);border-color:var(--primary)}
+.opt-item input[type=checkbox]{width:17px;height:17px;accent-color:var(--primary);flex-shrink:0;cursor:pointer}
+.opt-item label{font-size:.88rem;font-weight:500;color:var(--gray-600);cursor:pointer;line-height:1.3}
+[data-theme=dark] .opt-item label{color:#B9B9B3}
+.opt-item label small{display:block;font-size:.72rem;color:#8A8A82;font-weight:400;margin-top:2px}
+
+.btn-generate{width:100%;padding:14px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border:none;border-radius:var(--radius-sm);font-size:1rem;font-weight:700;cursor:pointer;letter-spacing:.01em;transition:opacity .15s,transform .1s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-generate:hover{opacity:.92}
+.btn-generate:active{transform:scale(.98)}
+
+/* BULK SECTION */
+/* CUSTOM TEXT CARD */
+.custom-textarea{width:100%;min-height:90px;padding:12px 14px;font-family:inherit;font-size:.9rem;border:2px solid var(--gray-200);border-radius:var(--radius-sm);color:var(--gray-900);background:var(--gray-50);resize:vertical;outline:none;line-height:1.6;transition:border-color .15s}
+.custom-textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(229,52,43,.1)}
+[data-theme=dark] .custom-textarea{background:#0A0A0A;border-color:#242422;color:var(--gray-200)}
+.custom-mode-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.cmode-btn{padding:6px 14px;border:2px solid var(--gray-200);background:var(--gray-50);color:var(--gray-600);border-radius:var(--radius-sm);font-size:.8rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.cmode-btn:hover{border-color:var(--primary);color:var(--primary)}
+.cmode-btn.active{border-color:var(--primary);background:var(--primary-light);color:var(--primary-dark)}
+[data-theme=dark] .cmode-btn{background:#0A0A0A;border-color:#242422;color:#8A8A82}
+[data-theme=dark] .cmode-btn.active{background:rgba(229,52,43,.15);border-color:var(--primary);color:#FF6B61}
+.custom-result-wrap{position:relative;margin-top:14px}
+.custom-result{width:100%;min-height:56px;padding:12px 52px 12px 14px;font-size:1.05rem;font-weight:700;background:var(--gray-50);border:2px solid var(--primary-border);border-radius:var(--radius-sm);color:var(--gray-900);word-break:break-all;line-height:1.5;resize:none;outline:none;cursor:default;letter-spacing:.03em}
+[data-theme=dark] .custom-result{background:#0A0A0A;border-color:#242422;color:var(--gray-200)}
+.custom-copy-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;background:var(--primary);border:none;border-radius:var(--radius-sm);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;transition:background .15s}
+.custom-copy-btn:hover{background:var(--primary-dark)}
+.custom-hint{font-size:.78rem;color:var(--gray-600);margin-top:8px;line-height:1.5}
+[data-theme=dark] .custom-hint{color:#8A8A82}
+.bulk-controls{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.bulk-controls label{font-size:.85rem;font-weight:600;color:var(--gray-600)}
+[data-theme=dark] .bulk-controls label{color:#B9B9B3}
+.bulk-num{width:80px;padding:7px 10px;border:1px solid var(--gray-200);border-radius:var(--radius-sm);font-size:.9rem;color:var(--gray-900);background:#fff;outline:none}
+[data-theme=dark] .bulk-num{background:#0A0A0A;border-color:#242422;color:var(--gray-200)}
+.btn-sm{padding:7px 14px;border:1px solid var(--primary);background:transparent;color:var(--primary);border-radius:var(--radius-sm);font-size:.82rem;font-weight:600;cursor:pointer;transition:all .15s}
+.btn-sm:hover{background:var(--primary);color:#fff}
+.bulk-output{width:100%;min-height:120px;padding:12px;font-size:.82rem;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius-sm);color:var(--gray-900);resize:vertical;outline:none;line-height:1.8}
+[data-theme=dark] .bulk-output{background:#0A0A0A;border-color:#242422;color:var(--gray-200)}
+
+/* STAT GRID */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:16px}
+.stat-card{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:14px;text-align:center}
+[data-theme=dark] .stat-card{background:#0A0A0A;border-color:#242422}
+.stat-val{font-size:1.25rem;font-weight:800;color:var(--primary-dark);margin-bottom:3px}
+.stat-lbl{font-size:.75rem;color:var(--gray-600);font-weight:500}
+[data-theme=dark] .stat-lbl{color:#8A8A82}
+
+/* TIPS */
+.tip-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.tip-list li{display:flex;gap:10px;font-size:.88rem;color:var(--gray-600);line-height:1.5;padding:10px 12px;background:var(--gray-50);border-radius:var(--radius-sm);border-left:3px solid var(--primary)}
+[data-theme=dark] .tip-list li{background:#0A0A0A;color:#B9B9B3}
+.tip-list li span{font-size:1rem;flex-shrink:0}
+
+/* FAQ */
+.faq-item{border:1px solid var(--gray-200);border-radius:var(--radius-sm);margin-bottom:10px;overflow:hidden}
+[data-theme=dark] .faq-item{border-color:#242422}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:15px 16px;font-size:.9rem;font-weight:600;color:var(--gray-900);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:inherit}
+[data-theme=dark] .faq-q{color:var(--gray-200)}
+.faq-q:hover{background:var(--gray-50)}
+[data-theme=dark] .faq-q:hover{background:#0A0A0A}
+.faq-arrow{font-size:.75rem;color:var(--gray-600);transition:transform .2s;flex-shrink:0}
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+.faq-a{display:none;padding:0 16px 15px;font-size:.875rem;color:var(--gray-600);line-height:1.7}
+[data-theme=dark] .faq-a{color:#8A8A82}
+.faq-item.open .faq-a{display:block}
+
+/* SEO */
+.seo-section{max-width:760px;margin:0 auto;padding:0 16px 40px}
+.seo-section h2{font-size:1.2rem;font-weight:700;color:var(--gray-900);margin-bottom:12px}
+[data-theme=dark] .seo-section h2{color:var(--gray-200)}
+.seo-section p{font-size:.9rem;color:var(--gray-600);line-height:1.8;margin-bottom:10px}
+[data-theme=dark] .seo-section p{color:#8A8A82}
+.related-links{display:flex;flex-wrap:wrap;gap:10px}
+.related-link{display:inline-flex;align-items:center;gap:6px;background:var(--primary-light);color:var(--primary-dark);border:1px solid var(--primary-border);border-radius:var(--radius-sm);padding:8px 14px;font-size:.85rem;font-weight:600;text-decoration:none;transition:all .15s}
+.related-link:hover{background:var(--primary);color:#FFFFFF}
+[data-theme=dark] .related-link{background:rgba(229,52,43,.14);color:#FF6B61;border-color:rgba(229,52,43,.4)}
+[data-theme=dark] .related-link:hover{background:var(--primary);color:#FFFFFF}
+
+/* FOOTER */
+footer{background:#0A0A0A;padding:32px 20px}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-links-bar{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;font-size:.85rem}
+.footer-links-bar a{color:#94a3b8;text-decoration:none;padding:0 6px;transition:color .2s}
+.footer-links-bar a:hover{color:white}
+.footer-sep{color:#475569}
+.footer-copy{text-align:center;color:#475569;font-size:.8rem}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(60px);background:#0A0A0A;color:#fff;padding:10px 20px;border-radius:4px;font-size:.875rem;font-weight:500;opacity:0;transition:all .3s;z-index:999;white-space:nowrap;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ALERT */
+.alert{padding:10px 14px;border-radius:8px;font-size:.85rem;font-weight:500;margin-bottom:16px;display:none}
+.alert-warn{background:#fef9c3;color:#854d0e;border:1px solid #fde047}
+[data-theme=dark] .alert-warn{background:rgba(253,224,71,.1);color:#fde047;border-color:rgba(253,224,71,.3)}
+
+.breadcrumb-nav{max-width:960px;margin:14px auto 0;padding:0 16px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:.78rem;color:var(--gray-500,#6b6b63)}
+.breadcrumb-nav a{color:var(--gray-500,#6b6b63);text-decoration:none}
+.breadcrumb-nav a:hover{color:var(--primary,#D42E25);text-decoration:underline}
+.breadcrumb-nav .bc-sep{color:var(--gray-400,#8A8A82)}
+.breadcrumb-nav .bc-current{color:var(--gray-700,#47473f);font-weight:600}
+[data-theme=dark] .breadcrumb-nav{color:#8A8A82}
+[data-theme=dark] .breadcrumb-nav a{color:#8A8A82}
+[data-theme=dark] .breadcrumb-nav a:hover{color:#FF6B61}
+[data-theme=dark] .breadcrumb-nav .bc-current{color:#B9B9B3}
+</style>
+<link rel="preload" as="style" href="/header.css">
+<link rel="stylesheet" href="/header.css">
+<script src="/header-loader.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9486293067820183"
+     crossorigin="anonymous"></script>
+<style id="seo-extra">
+.seo-section .answer{font-size:1rem;line-height:1.7;color:var(--gray-900,#0A0A0A);border-left:3px solid #D42E25;padding:4px 0 4px 12px;margin:4px 0 14px}
+.seo-section ul,.seo-section ol{margin:4px 0 12px 22px;color:var(--gray-700,#333);font-size:.92rem;line-height:1.7}
+.seo-section li{margin-bottom:4px}
+.seo-table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:.88rem}
+.seo-table th,.seo-table td{border:1px solid #DADAD3;padding:7px 9px;text-align:left;vertical-align:top}
+.seo-table th{background:#F4F4F0;font-weight:700}
+.seo-scroll{overflow-x:auto}
+[data-theme=dark] .seo-section .answer{color:#F4F4F0}
+[data-theme=dark] .seo-section ul,[data-theme=dark] .seo-section ol{color:#B9B9B3}
+[data-theme=dark] .seo-table th,[data-theme=dark] .seo-table td{border-color:#242422;color:#D8D8D2}
+[data-theme=dark] .seo-table th{background:#1A1A17}
+</style>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Password Generator", "url": "https://thenesttools.com/password-generator/", "description": "Generate random passwords in the browser with the Web Crypto API, choose length and character sets, see entropy and crack time, bulk-generate up to 100, or transform a phrase.", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "The Nest Tools", "url": "https://thenesttools.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://thenesttools.com/"}, {"@type": "ListItem", "position": 2, "name": "Password Generator", "item": "https://thenesttools.com/password-generator/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this password generator safe to use?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Passwords are created in your browser with the Web Crypto API, which gives cryptographically secure random numbers, and nothing is sent to a server or stored. The phrase-based mode is a convenience feature and is less secure than the main random generator."}}, {"@type": "Question", "name": "How long should my password be?", "acceptedAnswer": {"@type": "Answer", "text": "At least 15 or 16 characters for email, banking and work accounts, and 20 or more for a password manager's master password. Length adds more strength than symbols do, and a unique password for every account matters as much as length."}}, {"@type": "Question", "name": "What is password entropy?", "acceptedAnswer": {"@type": "Answer", "text": "Entropy measures how unpredictable a password is, in bits. It equals the length multiplied by log₂ of the number of possible characters. Each extra bit doubles the guesses needed. In this tool, 80 to 99 bits rates as Strong and 100 bits or more as Very Strong."}}, {"@type": "Question", "name": "How is the crack time worked out?", "acceptedAnswer": {"@type": "Answer", "text": "The tool assumes an attacker tries 10 billion guesses a second and must try every possible combination. That's a simple, fixed benchmark for comparing passwords. Real speeds depend on how a website stores passwords, so the figure is a guide, not a guarantee."}}, {"@type": "Question", "name": "Why exclude ambiguous characters?", "acceptedAnswer": {"@type": "Answer", "text": "Characters such as 0 and O, or 1, l and I, look alike in many fonts. Excluding them makes a password easier to read and type by hand, for example on a TV or a shared computer. It reduces the character pool slightly, so add one or two characters to compensate."}}, {"@type": "Question", "name": "Does this tool store my passwords?", "acceptedAnswer": {"@type": "Answer", "text": "No. The tool runs entirely in your browser, and generated passwords are never sent, saved or logged. When you close or refresh the page, they are gone. Save the ones you use in a password manager straight away."}}, {"@type": "Question", "name": "Can it create a password I can remember?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Password From Your Text section turns a phrase you know into a password with numbers and symbols. It's easier to remember but more predictable than a random password, so use it for less critical accounts and keep random passwords for email and banking."}}]}</script>
+<link rel="stylesheet" href="/share/share.css">
+<style id="qa-box">.quick-answer{background:#fff;color:#1a1414;border:1px solid #e6dcdc;border-left:5px solid #E0281E;border-radius:10px;padding:16px 18px;margin:0 0 22px;box-shadow:0 2px 10px rgba(0,0,0,.05)}.quick-answer .qa-label{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#B81D15;margin-bottom:4px}.quick-answer h2{font-size:1.15rem;margin:0 0 8px;line-height:1.3;color:#1a1414}.quick-answer p{margin:0 0 10px;line-height:1.6;color:#2b2222}.quick-answer strong{color:#1a1414}.quick-answer table{width:100%;border-collapse:collapse;font-size:.9rem;margin:4px 0 10px}.quick-answer th,.quick-answer td{border:1px solid #eee;padding:6px 8px;text-align:left;color:#2b2222}.quick-answer th{background:#fbf3f3}.quick-answer .qa-meta{font-size:.78rem;color:#5f6b7a;margin:0}.quick-answer .qa-meta a{color:inherit}[data-theme="dark"] .quick-answer{background:#1c1818;border-color:#3a2c2c;border-left-color:#E0281E}[data-theme="dark"] .quick-answer h2,[data-theme="dark"] .quick-answer strong{color:#f3eeee}[data-theme="dark"] .quick-answer p,[data-theme="dark"] .quick-answer td,[data-theme="dark"] .quick-answer th{color:#d9d4d4}[data-theme="dark"] .quick-answer th{background:#2a2121}[data-theme="dark"] .quick-answer th,[data-theme="dark"] .quick-answer td{border-color:#3a2c2c}[data-theme="dark"] .quick-answer .qa-label{color:#ff6b61}[data-theme="dark"] .quick-answer .qa-meta{color:#a99f9f}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mamoon Raja","jobTitle":"Developer & Technical Architect","worksFor":{"@type":"Organization","name":"The Nest Tools","url":"https://thenesttools.com/"},"url":"https://thenesttools.com/about/#how-we-check"}</script>
+</head>
+<body data-current-page="password">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T5TQLG3Q"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<!-- TOP NAV -->
+<div id="nest-header"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Free &middot; No signup &middot; Runs in your browser</div>
+    <h1><span aria-hidden="true">🔐</span> Strong Password Generator</h1>
+    <p>Create strong, random passwords instantly. Customize length and character types to match any security requirement.</p>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main class="main-wrap">
+<nav class="breadcrumb-nav" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep">/</span><span class="bc-current">Password Generator</span></nav>
+<section class="quick-answer" aria-labelledby="qa-title">
+<span class="qa-label">Quick answer</span>
+<h2 id="qa-title">What makes a strong password?</h2>
+<p><strong>Length matters most</strong>: use at least <strong>15 random characters</strong>, a different password for every site, and a password manager to store them. US NIST guidance favours length over forced symbols. This generator uses the browser's <strong>Web Crypto API</strong>, and nothing is sent or stored.</p>
+<p class="qa-meta">Checked December 2026 &middot; Source: <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener">NIST SP 800-63B</a> &middot; <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API" target="_blank" rel="noopener">MDN Web Crypto API</a></p>
+</section>
+
+
+
+  <!-- GENERATOR CARD -->
+  <div class="card">
+    <div class="card-header"><h2>🔐 Generate Password</h2></div>
+    <div class="card-body">
+
+      <!-- Output -->
+      <div class="pw-output-wrap">
+        <textarea class="pw-output" id="pwOutput" readonly rows="2" spellcheck="false" placeholder="Your password will appear here..."></textarea>
+        <button class="btn-copy" id="copyBtn" onclick="copyPassword()" title="Copy password">📋</button>
+      </div>
+
+      <!-- Strength -->
+      <div class="strength-wrap">
+        <div class="strength-label">
+          <span>Password Strength</span>
+          <span id="strengthLabel" style="color:#475569">—</span>
+        </div>
+        <div class="strength-bar-track">
+          <div class="strength-bar-fill" id="strengthBar"></div>
+        </div>
+      </div>
+
+      <!-- Length -->
+      <div class="length-row">
+        <label for="lengthRange">Password Length</label>
+        <input type="range" id="lengthRange" min="6" max="128" value="16" oninput="onLengthChange()">
+        <span class="length-val" id="lengthVal">16</span>
+      </div>
+
+      <!-- Options -->
+      <div class="alert alert-warn" id="noCharAlert">⚠️ Select at least one character type.</div>
+      <div class="options-grid">
+        <div class="opt-item" onclick="toggleCheck('chkUpper')">
+          <input type="checkbox" id="chkUpper" checked>
+          <label for="chkUpper">Uppercase Letters<small>A B C … Z</small></label>
+        </div>
+        <div class="opt-item" onclick="toggleCheck('chkLower')">
+          <input type="checkbox" id="chkLower" checked>
+          <label for="chkLower">Lowercase Letters<small>a b c … z</small></label>
+        </div>
+        <div class="opt-item" onclick="toggleCheck('chkNumbers')">
+          <input type="checkbox" id="chkNumbers" checked>
+          <label for="chkNumbers">Numbers<small>0 1 2 … 9</small></label>
+        </div>
+        <div class="opt-item" onclick="toggleCheck('chkSymbols')">
+          <input type="checkbox" id="chkSymbols" checked>
+          <label for="chkSymbols">Symbols<small>! @ # $ % ^ &amp; *</small></label>
+        </div>
+        <div class="opt-item" onclick="toggleCheck('chkNoAmb')">
+          <input type="checkbox" id="chkNoAmb">
+          <label for="chkNoAmb">Exclude Ambiguous<small>0 O l 1 I | ` ~</small></label>
+        </div>
+        <div class="opt-item" onclick="toggleCheck('chkNoRep')">
+          <input type="checkbox" id="chkNoRep">
+          <label for="chkNoRep">No Repeating Chars<small>Each character used once</small></label>
+        </div>
+      </div>
+
+      <!-- Generate Button -->
+      <button class="btn-generate" onclick="generate()">
+        🔄 Generate Password
+      </button>
+
+      <!-- Stats -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-val" id="statLen">16</div>
+          <div class="stat-lbl">Characters</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="statPool">—</div>
+          <div class="stat-lbl">Pool Size</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="statEntropy">—</div>
+          <div class="stat-lbl">Entropy (bits)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="statCrack">—</div>
+          <div class="stat-lbl">Est. Crack Time</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BULK CARD -->
+  <div class="card">
+    <div class="card-header"><h2>📋 Bulk Generate</h2></div>
+    <div class="card-body">
+      <div class="bulk-controls">
+        <label for="bulkNum">How many passwords?</label>
+        <input type="number" id="bulkNum" class="bulk-num" value="10" min="1" max="100">
+        <button class="btn-sm" onclick="generateBulk()">Generate</button>
+        <button class="btn-sm" onclick="copyBulk()">Copy All</button>
+      </div>
+      <textarea class="bulk-output" id="bulkOutput" readonly placeholder="Bulk passwords will appear here..."></textarea>
+    </div>
+  </div>
+
+  <!-- CUSTOM TEXT PASSWORD CARD -->
+  <div class="card">
+    <div class="card-header"><h2>✏️ Password From Your Text</h2></div>
+    <div class="card-body">
+      <p style="font-size:.88rem;color:#475569;margin-bottom:14px;line-height:1.6">Type any phrase, sentence, or keywords — the tool transforms your text into a strong password you can actually remember.</p>
+
+      <label style="font-size:.8rem;font-weight:600;color:#475569;display:block;margin-bottom:6px">Your text / phrase</label>
+      <textarea class="custom-textarea" id="customText" placeholder="e.g. My dog Buddy loves 2 run in the park!" oninput="generateFromText()"></textarea>
+
+      <label style="font-size:.8rem;font-weight:600;color:#475569;display:block;margin-top:16px;margin-bottom:4px">Transformation style</label>
+      <div class="custom-mode-row" id="cmodeRow">
+        <button class="cmode-btn active" data-mode="leet"     onclick="setCmode(this)">🔢 Leet Speak</button>
+        <button class="cmode-btn"        data-mode="initials" onclick="setCmode(this)">🔤 Initials + Numbers</button>
+        <button class="cmode-btn"        data-mode="mixed"    onclick="setCmode(this)">🔀 Mixed Scramble</button>
+        <button class="cmode-btn"        data-mode="camel"    onclick="setCmode(this)">🐪 CamelCase + Symbols</button>
+        <button class="cmode-btn"        data-mode="acronym"  onclick="setCmode(this)">📝 Acronym</button>
+      </div>
+
+      <div class="custom-result-wrap" id="customResultWrap" style="display:none">
+        <textarea class="custom-result" id="customResult" readonly rows="2"></textarea>
+        <button class="custom-copy-btn" onclick="copyCustom()" title="Copy password">📋</button>
+      </div>
+      <p class="custom-hint" id="customHint"></p>
+    </div>
+  </div>
+
+  <!-- TIPS CARD -->
+  <div class="card">
+    <div class="card-header"><h2>💡 Password Security Tips</h2></div>
+    <div class="card-body">
+      <ul class="tip-list">
+        <li><span>🔑</span> Use a different password for every account. Reusing passwords is the #1 cause of account takeovers.</li>
+        <li><span>📏</span> Longer is stronger. A 20-character password is exponentially harder to crack than a 10-character one.</li>
+        <li><span>🗝️</span> Use a password manager (Bitwarden, 1Password) so you never have to remember complex passwords yourself.</li>
+        <li><span>🚫</span> Never include personal info — birthdays, names, or pet names are guessed first in targeted attacks.</li>
+        <li><span>📲</span> Enable two-factor authentication (2FA) on every account that supports it — it's your second line of defense.</li>
+        <li><span>🔄</span> Change passwords immediately if a service reports a data breach. Check haveibeenpwned.com regularly.</li>
+      </ul>
+    </div>
+  </div>
+
+<!-- SEO CONTENT START -->
+<!-- TOOL BUG FIXED (pre-approved): crack-time display showed "0.0K centuries" for ~100 to 1M years (wrong divisor)
+ and "infinity (heat death)" beyond; now years / million / billion years.
+ Checked in code: crypto.getRandomValues with rejection sampling; pool 26+26+10+27 symbols = 89; entropy = length x log2(pool);
+ crack time = 2^entropy / 1e10 guesses per second (every combination). Labels: <40 Very Weak, <60 Weak, <80 Fair, <100 Strong, 100+ Very Strong.
+ NIST SP 800-63B-4 (2025): minimum 15 characters for passwords used as a single factor. Old About section merged here. -->
+<section class="seo-section">
+  <h2>How Strong Is a Random Password?</h2>
+  <p class="answer">A password's strength comes from its length and the number of possible characters. With all four character sets on, each character adds about 6.5 bits of entropy, so a 16-character password has about 104 bits, far beyond what any computer can guess. Pick a length, tick the character types, and copy the password.</p>
+
+  <h3>Password Length vs Strength</h3>
+  <p>With uppercase, lowercase, numbers and symbols (89 possible characters), at 10 billion guesses a second to try every combination:</p>
+  <div class="seo-scroll"><table class="seo-table">
+    <thead><tr><th>Length</th><th>Entropy</th><th>Time to try every combination</th><th>Rating in the tool</th></tr></thead>
+    <tbody>
+      <tr><td>8</td><td>52 bits</td><td>about 5 days</td><td>Weak</td></tr>
+      <tr><td>12</td><td>78 bits</td><td>about 958,000 years</td><td>Fair</td></tr>
+      <tr><td>14</td><td>91 bits</td><td>about 8 billion years</td><td>Strong</td></tr>
+      <tr><td>16</td><td>104 bits</td><td>trillions of years</td><td>Very Strong</td></tr>
+    </tbody>
+  </table></div>
+  <p>Length does more than symbols: a 16-character password of letters and numbers only (95 bits) is stronger than a 12-character one with symbols (78 bits). Real attack speeds vary widely, so treat crack times as a comparison, not a promise.</p>
+
+  <h3>How Long Should a Password Be?</h3>
+  <p>Use at least <strong>15 to 16 characters</strong> for important accounts; NIST's 2025 digital identity guidelines set 15 characters as the minimum for a password used on its own. Use 20 or more for a password manager's master password. Most important of all, use a different password for every account, so one leak can't unlock the others.</p>
+
+  <h3>What the Generator Does</h3>
+  <ul>
+    <li><strong>Truly random:</strong> passwords come from your browser's Web Crypto API (crypto.getRandomValues), not a predictable random function.</li>
+    <li><strong>Private:</strong> everything happens on your device. Passwords aren't sent, stored or logged, and they disappear when you leave the page.</li>
+    <li><strong>Options:</strong> 6 to 128 characters, any mix of character sets, no look-alike characters (0/O, 1/l/I), or no repeated characters.</li>
+    <li><strong>Bulk:</strong> create up to 100 passwords at once, for example when setting up test accounts.</li>
+  </ul>
+
+  <h3>Password From Your Text</h3>
+  <p>This mode turns a phrase you know into a password using leet-speak swaps, initials, scrambling, camel case or an acronym. It's easier to remember, but attackers know these patterns, so it's weaker than a fully random password of the same length. For your most important accounts, use the random generator with a password manager.</p>
+  <p>Read <a href="/blog/how-to-create-a-strong-secure-password/">how to create a strong password</a> and <a href="/blog/password-advice-that-is-actually-true/">password advice that is actually true</a>. Need other quick utilities? Try the <a href="/word-counter/">word counter</a> or the <a href="/unit-converter/">unit converter</a>.</p>
+</section>
+
+
+
+<!-- NT-GUIDE -->
+<div class="seo-section">
+<h2>How to Use the Password Generator</h2>
+<ol>
+  <li>Set the password length; 16 characters or more is a good default.</li>
+  <li>Choose which characters to include: uppercase, lowercase, numbers and symbols.</li>
+  <li>Optionally exclude look-alike characters such as 0 and O, or repeats.</li>
+  <li>Generate, then copy the password into your password manager. Use Bulk Generate for several at once.</li>
+</ol>
+
+<h2>Who Uses the Password Generator?</h2>
+<ul>
+  <li><strong>New accounts:</strong> a unique strong password for every site.</li>
+  <li><strong>IT administrators:</strong> bulk-generate temporary passwords for new staff.</li>
+  <li><strong>Wi-Fi and devices:</strong> a long random key for a router or a shared device.</li>
+</ul>
+
+<h2>How the Password Generator Saves You Time</h2>
+<p>Inventing a strong, unique password yourself is slow and people tend to reuse patterns. A random one appears in a click, with its strength estimate.</p>
+</div>
+<!-- /NT-GUIDE -->
+
+<!-- NT-POSTS -->
+<div class="seo-section">
+<h2>Guides and Articles</h2>
+<p>Read more about this topic on our blog:</p>
+<ul>
+  <li><a href="https://thenesttools.com/blog/how-to-create-a-strong-secure-password/">How to Create a Strong Password (Length Matters More Than You Think)</a></li>
+  <li><a href="https://thenesttools.com/blog/password-advice-that-is-actually-true/">The Password Advice That’s Actually True (and What Isn’t)</a></li>
+</ul>
+<p><a href="https://thenesttools.com/blog/">See all articles</a></p>
+</div>
+<!-- /NT-POSTS -->
+
+<!-- FAQ SECTION -->
+<div class="faq-section">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item">
+    <h3 class="faq-q" style="margin:0" onclick="this.parentElement.classList.toggle('open')">Is this password generator safe to use?</h3>
+    <div class="faq-a">Yes. Passwords are created in your browser with the Web Crypto API, which gives cryptographically secure random numbers, and nothing is sent to a server or stored. The phrase-based mode is a convenience feature and is less secure than the main random generator.</div>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q" style="margin:0" onclick="this.parentElement.classList.toggle('open')">How long should my password be?</h3>
+    <div class="faq-a">At least 15 or 16 characters for email, banking and work accounts, and 20 or more for a password manager's master password. Length adds more strength than symbols do, and a unique password for every account matters as much as length.</div>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q" style="margin:0" onclick="this.parentElement.classList.toggle('open')">What is password entropy?</h3>
+    <div class="faq-a">Entropy measures how unpredictable a password is, in bits. It equals the length multiplied by log₂ of the number of possible characters. Each extra bit doubles the guesses needed. In this tool, 80 to 99 bits rates as Strong and 100 bits or more as Very Strong.</div>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q" style="margin:0" onclick="this.parentElement.classList.toggle('open')">How is the crack time worked out?</h3>
+    <div class="faq-a">The tool assumes an attacker tries 10 billion guesses a second and must try every possible combination. That's a simple, fixed benchmark for comparing passwords. Real speeds depend on how a website stores passwords, so the figure is a guide, not a guarantee.</div>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q" style="margin:0" onclick="this.parentElement.classList.toggle('open')">Why exclude ambiguous characters?</h3>
+    <div class="faq-a">Characters such as 0 and O, or 1, l and I, look alike in many fonts. Excluding them makes a password easier to read and type by hand, for example on a TV or a shared computer. It reduces the character pool slightly, so add one or two characters to compensate.</div>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q" style="margin:0" onclick="this.parentElement.classList.toggle('open')">Does this tool store my passwords?</h3>
+    <div class="faq-a">No. The tool runs entirely in your browser, and generated passwords are never sent, saved or logged. When you close or refresh the page, they are gone. Save the ones you use in a password manager straight away.</div>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q" style="margin:0" onclick="this.parentElement.classList.toggle('open')">Can it create a password I can remember?</h3>
+    <div class="faq-a">Yes. The Password From Your Text section turns a phrase you know into a password with numbers and symbols. It's easier to remember but more predictable than a random password, so use it for less critical accounts and keep random passwords for email and banking.</div>
+  </div>
+</div>
+
+<p class="last-updated" style="font-size:.78rem;color:#5f6b7a;text-align:center;margin:18px 0 4px">Last updated: December 2026</p>
+</main>
+
+<!-- RELATED TOOLS -->
+<section class="seo-section">
+  <h2>Related Tools</h2>
+  <div class="related-links">
+    <a href="/text-case-converter/" class="related-link">🔤 Case Converter</a>
+    <a href="/word-counter/" class="related-link">📝 Word Counter</a>
+    <a href="/markdown-to-html/" class="related-link">🧩 Markdown to HTML</a>
+    <a href="/resume-builder/" class="related-link">📄 Resume Builder</a>
+    <a href="/invoice-generator/" class="related-link">🧾 Invoice Generator</a>
+    <a href="/aspect-ratio-calculator/" class="related-link">📐 Aspect Ratio Calculator</a>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<style>
+.ntf-wrap{background:#0A0A0A;padding:40px 20px 24px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+.ntf-inner{max-width:1100px;margin:0 auto}
+.ntf-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.2fr;gap:28px;margin-bottom:28px}
+@media(max-width:700px){.ntf-grid{grid-template-columns:1fr;gap:24px}}
+.ntf-brand{font-size:18px;font-weight:800;color:#fff;margin-bottom:14px;letter-spacing:-.3px}
+.ntf-col h3{font-size:13px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px}
+.ntf-col a{display:block;color:#94a3b8;text-decoration:none;font-size:14px;margin-bottom:9px;transition:color .2s}
+.ntf-col a:hover{color:#fff}
+.ntf-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;text-align:center}
+.ntf-copy{color:#94a3b8;font-size:13px;margin-bottom:8px}
+.ntf-linkrow{font-size:13px;margin-bottom:10px}
+.ntf-linkrow a{color:#FF6B61;text-decoration:none}
+.ntf-linkrow a:hover{text-decoration:underline}
+.ntf-linkrow .sep{color:#94a3b8;padding:0 6px}
+.ntf-disclaimer{color:#94a3b8;font-size:12px;max-width:640px;margin:0 auto;line-height:1.6}
+</style>
+<div class="nest-byline" style="max-width:960px;margin:0 auto 20px;padding:10px 16px;font-size:.8rem;color:#65655d;text-align:center;line-height:1.5;border-top:1px solid #D9D9D2">Reviewed by <a href="/about/#how-we-check" style="color:#D42E25;font-weight:600;text-decoration:none">Mamoon Raja</a> (Developer &amp; Technical Architect) &middot; Last reviewed: December 2026 &middot; <a href="/about/#editorial-standards" style="color:#D42E25;text-decoration:none">Editorial standards</a></div>
+<footer class="ntf-wrap">
+  <div class="ntf-inner">
+    <div class="ntf-grid">
+      <div class="ntf-col">
+        <div class="ntf-brand">The Nest Tools</div>
+        <a href="https://www.facebook.com/thenesttools" target="_blank" rel="noopener">Facebook Page</a>
+        <a href="https://www.instagram.com/thenesttools/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://x.com/hamzaraja4680" target="_blank" rel="noopener">X (Twitter)</a>
+        <a href="/blog/picks/">Products We Recommend</a>
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/blog/">Blog &amp; Articles</a>
+        <a href="/sitemap/">Sitemap</a>
+      </div>
+      <div class="ntf-col">
+        <h3>Legal</h3>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Service</a>
+        <a href="/disclaimer/">Disclaimer</a>
+        <a href="/contact/">Contact</a>
+      </div>
+      <div class="ntf-col">
+        <h3>Resources</h3>
+        <a href="/sitemap/">HTML Sitemap</a>
+        <a href="/blog/">Latest Articles</a>
+        <a href="/services/">Services</a>
+        <a href="/contact/">Support</a>
+      </div>
+      <div class="ntf-col">
+        <h3>Regional Tools</h3>
+        <a href="/salary-tax-calculator/">Income Tax (PK)</a>
+        <a href="/freelancer-tax-calculator/">Freelancer Tax (PSEB)</a>
+        <a href="/electricity-bill-calculator/">Electricity Bill (PK)</a>
+        <a href="/punjab-token-tax-calculator/">Punjab Token Tax</a>
+        <a href="/daraz-commission-calculator/">Daraz Commission</a>
+        <a href="/zakat-calculator/">Zakat Calculator (PK)</a>
+        <a href="/gratuity-calculator/">Gratuity (PK)</a>
+        <a href="/provident-fund-calculator/">Provident Fund (PK)</a>
+        <a href="/overtime-calculator/">Overtime (PK)</a>
+        <a href="/css-age-limit-calculator/">CSS Age Limit</a>
+        <a href="/marla-to-square-feet/">Marla to Sq Ft</a>
+        <a href="/tola-to-gram/">Tola to Gram</a>
+        <a href="/uae-gratuity-calculator/">UAE Gratuity</a>
+      </div>
+    </div>
+    
+    <div class="ntf-bottom">
+      <div class="ntf-copy">&copy; <span class="ntf-year"></span> The Nest Tools — Free Online Calculators &amp; Guides. All Rights Reserved.</div>
+      <div class="ntf-linkrow">
+        <a href="/about/">About</a><span class="sep">|</span>
+        <a href="/privacy/">Privacy</a><span class="sep">|</span>
+        <a href="/terms/">Terms</a><span class="sep">|</span>
+        <a href="/disclaimer/">Disclaimer</a><span class="sep">|</span>
+        <a href="/contact/">Contact</a><span class="sep">|</span>
+        <a href="/sitemap/">Sitemap</a>
+      </div>
+      <div class="ntf-disclaimer">All calculators are for informational purposes only. For financial, medical, or legal advice, please consult a qualified professional.</div>
+    </div>
+  </div>
+</footer>
+<script>document.querySelectorAll('.ntf-year').forEach(function(el){el.textContent=new Date().getFullYear();});</script>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  const d=localStorage.getItem('nestDark');
+  const b=document.getElementById('darkBtn');
+  if(d==='1'){document.documentElement.setAttribute('data-theme','dark');if(b)b.textContent='☀️';}
+  else{if(b)b.textContent='🌙';}
+})();
+
+
+
+const SETS={
+  upper:'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+  lower:'abcdefghijklmnopqrstuvwxyz',
+  numbers:'0123456789',
+  symbols:'!@#$%^&*()-_=+[]{}|;:,.<>?/'
+};
+const AMB=/[0Ol1I|`~]/g;
+
+function buildPool(){
+  let pool='';
+  if(document.getElementById('chkUpper').checked)   pool+=SETS.upper;
+  if(document.getElementById('chkLower').checked)   pool+=SETS.lower;
+  if(document.getElementById('chkNumbers').checked) pool+=SETS.numbers;
+  if(document.getElementById('chkSymbols').checked) pool+=SETS.symbols;
+  if(document.getElementById('chkNoAmb').checked)   pool=pool.replace(AMB,'');
+  return pool;
+}
+
+function cryptoRandInt(max){
+  const range = Math.floor(4294967296 / max) * max;
+  const arr = new Uint32Array(1);
+  let val;
+  do {
+    crypto.getRandomValues(arr);
+    val = arr[0];
+  } while (val >= range);
+  return val % max;
+}
+
+function generatePassword(len,pool,noRepeat){
+  if(!pool)return'';
+  if(noRepeat&&len>pool.length) noRepeat=false;
+  if(noRepeat){
+    const chars=pool.split('');
+    let result='';
+    for(let i=0;i<len;i++){
+      const idx=cryptoRandInt(chars.length);
+      result+=chars[idx];
+      chars.splice(idx,1);
+    }
+    return result;
+  }
+  let result='';
+  for(let i=0;i<len;i++) result+=pool[cryptoRandInt(pool.length)];
+  return result;
+}
+
+function calcEntropy(len,poolSize){
+  if(!poolSize||!len)return 0;
+  return Math.round(len*Math.log2(poolSize));
+}
+
+function crackTime(entropyBits){
+  const guesses=Math.pow(2,entropyBits);
+  const secs=guesses/1e10;
+  if(secs<60)return'Instant';
+  if(secs<3600)return Math.round(secs/60)+' min';
+  if(secs<86400)return Math.round(secs/3600)+' hrs';
+  if(secs<31536000)return Math.round(secs/86400)+' days';
+  // Beyond ~100 years the old code divided by the wrong constant ("0.0K centuries") and then jumped to "infinity".
+  const years=secs/31536000;
+  if(years<1e6)return Math.round(years).toLocaleString()+' years';
+  if(years<1e9)return Math.round(years/1e6).toLocaleString()+' million years';
+  if(years<1e12)return Math.round(years/1e9).toLocaleString()+' billion years';
+  return'trillions of years+';
+}
+
+function strengthInfo(entropy){
+  if(entropy<40)return{label:'Very Weak',color:'#ef4444',pct:15};
+  if(entropy<60)return{label:'Weak',color:'#f97316',pct:35};
+  if(entropy<80)return{label:'Fair',color:'#eab308',pct:55};
+  if(entropy<100)return{label:'Strong',color:'#22c55e',pct:78};
+  return{label:'Very Strong',color:'#16a34a',pct:100};
+}
+
+let currentPassword='';
+
+function generate(){
+  const alertEl=document.getElementById('noCharAlert');
+  const pool=buildPool();
+  if(!pool){alertEl.style.display='block';return;}
+  alertEl.style.display='none';
+  const len=parseInt(document.getElementById('lengthRange').value);
+  const noRep=document.getElementById('chkNoRep').checked;
+  const pw=generatePassword(len,pool,noRep);
+  currentPassword=pw;
+  document.getElementById('pwOutput').value=pw;
+  const entropy=calcEntropy(len,pool.length);
+  const si=strengthInfo(entropy);
+  document.getElementById('statLen').textContent=len;
+  document.getElementById('statPool').textContent=pool.length;
+  document.getElementById('statEntropy').textContent=entropy+' bits';
+  document.getElementById('statCrack').textContent=crackTime(entropy);
+  document.getElementById('strengthBar').style.width=si.pct+'%';
+  document.getElementById('strengthBar').style.background=si.color;
+  document.getElementById('strengthLabel').textContent=si.label;
+  document.getElementById('strengthLabel').style.color=si.color;
+}
+
+function onLengthChange(){
+  const v=document.getElementById('lengthRange').value;
+  document.getElementById('lengthVal').textContent=v;
+  generate();
+}
+
+function toggleCheck(id){
+  const el=document.getElementById(id);
+  el.checked=!el.checked;
+  generate();
+}
+
+function copyPassword(){
+  if(!currentPassword)return;
+  navigator.clipboard.writeText(currentPassword).then(()=>{
+    const btn=document.getElementById('copyBtn');
+    btn.textContent='✅';btn.classList.add('copied');
+    showToast('Password copied!');
+    setTimeout(()=>{btn.textContent='📋';btn.classList.remove('copied');},1800);
+  });
+}
+
+function generateBulk(){
+  const pool=buildPool();
+  if(!pool){showToast('Select at least one character type.');return;}
+  const len=parseInt(document.getElementById('lengthRange').value);
+  const n=Math.min(100,Math.max(1,parseInt(document.getElementById('bulkNum').value)||10));
+  const noRep=document.getElementById('chkNoRep').checked;
+  const lines=[];
+  for(let i=0;i<n;i++) lines.push(generatePassword(len,pool,noRep));
+  document.getElementById('bulkOutput').value=lines.join('\n');
+}
+
+function copyBulk(){
+  const txt=document.getElementById('bulkOutput').value;
+  if(!txt){showToast('Generate passwords first.');return;}
+  navigator.clipboard.writeText(txt).then(()=>showToast('All passwords copied!'));
+}
+
+function copyBulk(){
+  const txt=document.getElementById('bulkOutput').value;
+  if(!txt){showToast('Generate passwords first.');return;}
+  navigator.clipboard.writeText(txt).then(()=>showToast('All passwords copied!'));
+}
+
+// ── CUSTOM TEXT PASSWORD ──
+let currentCmode = 'leet';
+
+function setCmode(btn) {
+  document.querySelectorAll('.cmode-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentCmode = btn.dataset.mode;
+  generateFromText();
+}
+
+function generateFromText() {
+  const text = document.getElementById('customText').value;
+  const wrap = document.getElementById('customResultWrap');
+  const hint = document.getElementById('customHint');
+
+  if (!text.trim()) {
+    wrap.style.display = 'none';
+    hint.textContent = '';
+    return;
+  }
+
+  let pwd = '';
+  let hintText = '';
+
+  if (currentCmode === 'leet') {
+    // Replace letters with leet equivalents + capitalise some
+    const map = {a:'@',e:'3',i:'1',o:'0',s:'$',t:'7',l:'!',g:'9',b:'8'};
+    pwd = text.split('').map((c,i) => {
+      const l = c.toLowerCase();
+      if (map[l]) return map[l];
+      if (/[a-z]/.test(l)) return i%3===0 ? c.toUpperCase() : c;
+      return c;
+    }).join('').replace(/\s+/g,'_');
+    hintText = '💡 Letters swapped with look-alike symbols. Spaces become underscores.';
+
+  } else if (currentCmode === 'initials') {
+    // Take first letter of each word + add numbers + symbols
+    const words = text.trim().split(/\s+/);
+    const initials = words.map(w => {
+      const c = w[0];
+      return Math.random()>.5 ? c.toUpperCase() : c.toLowerCase();
+    }).join('');
+    const nums = text.replace(/\D/g,'').slice(0,4) || String(text.length * 7).slice(0,3);
+    const syms = ['!','@','#','$','%','&','*'][text.length % 7];
+    pwd = initials + nums + syms + initials.split('').reverse().join('').slice(0,3);
+    hintText = '💡 First letters of each word + numbers from your text + symbols.';
+
+  } else if (currentCmode === 'mixed') {
+    // Scramble characters, uppercase every 3rd, insert symbols between chunks
+    const chars = text.replace(/\s/g,'').split('');
+    const syms = ['!','@','#','$','%','*'];
+    pwd = chars.map((c,i) => {
+      if(i>0 && i%4===0) return syms[i%syms.length] + (i%2===0 ? c.toUpperCase() : c);
+      return i%3===0 ? c.toUpperCase() : c;
+    }).join('');
+    hintText = '💡 Characters scrambled with symbols inserted every 4 characters.';
+
+  } else if (currentCmode === 'camel') {
+    // CamelCase each word + append symbols + length number
+    const words = text.trim().split(/\s+/);
+    const camel = words.map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join('');
+    const suffix = ['!#','@$','#*','$!','%@'][text.length%5];
+    pwd = camel + suffix + text.replace(/\D/g,'').slice(0,2);
+    if(pwd.length < 8) pwd += String(text.length).padStart(2,'0') + '!';
+    hintText = '💡 Each word capitalised (CamelCase) with symbols and numbers appended.';
+
+  } else if (currentCmode === 'acronym') {
+    // Full acronym (first letter each word) repeated + mixed case + symbols
+    const words = text.trim().split(/\s+/);
+    const acr = words.map((w,i) => i%2===0 ? w[0].toUpperCase() : w[0].toLowerCase()).join('');
+    const repeated = (acr+acr).slice(0,Math.max(8, acr.length*2));
+    const sym = ['!','@','#','$'][words.length%4];
+    pwd = repeated + sym + text.replace(/\D/g,'').slice(0,3) || repeated + sym + words.length;
+    hintText = '💡 Acronym of your words, doubled and mixed with symbols and numbers.';
+  }
+
+  // Ensure minimum length 10
+  if (pwd.length < 10) {
+    const extras = '!@#$01289';
+    while (pwd.length < 10) pwd += extras[pwd.length % extras.length];
+  }
+
+  document.getElementById('customResult').value = pwd;
+  wrap.style.display = 'block';
+  hint.textContent = hintText + ' Length: ' + pwd.length + ' characters.';
+}
+
+function copyCustom() {
+  const pwd = document.getElementById('customResult').value;
+  if (!pwd) return;
+  navigator.clipboard.writeText(pwd).then(() => showToast('Password copied!'));
+}
+
+function toggleFaq(btn){
+  const item=btn.closest('.faq-item');
+  item.classList.toggle('open');
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+generate();
+</script>
+<!-- share-bar -->
+<script>window.NEST_RESULT = {};</script>
+<script src="/share/share.js"></script>
+<script src="/share/result-link.js"></script>
+<!-- share-bar --> end
+</body>
+</html>

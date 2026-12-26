@@ -1,0 +1,597 @@
+<!DOCTYPE html><html lang="en"><head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T5TQLG3Q');</script>
+<!-- End Google Tag Manager -->
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WY50SEFW2W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WY50SEFW2W');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Business Days Calculator: Working Days | The Nest Tools</title>
+<meta name="description" content="Business days calculator: count working days between two dates or add business days to a date, with a 5 or 6-day week and your own holidays excluded.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://thenesttools.com/business-days-calculator/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thenesttools.com/business-days-calculator/">
+<meta property="og:title" content="Business Days Calculator: Working Days | The Nest Tools">
+<meta property="og:description" content="Business days calculator: count working days between two dates or add business days to a date, with a 5 or 6-day week and your own holidays excluded.">
+<meta property="og:site_name" content="The Nest Tools">
+<meta property="og:image" content="https://thenesttools.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thenesttools.com/og-image.jpg">
+<meta name="twitter:title" content="Business Days Calculator: Working Days | The Nest Tools">
+<meta name="twitter:description" content="Business days calculator: count working days between two dates or add business days to a date, with a 5 or 6-day week and your own holidays excluded.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap"></noscript>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#D42E25;--primary-dark:#B9241C;--primary-light:#FFF1F0;--primary-border:#FFD1CC;
+  --gray-50:#F4F4F0;--gray-100:#EAEAE5;--gray-200:#D9D9D2;
+  --gray-400:#8A8A82;--gray-500:#65655d;--gray-600:#47473f;--gray-700:#2c2c26;--gray-900:#0A0A0A;
+  --white:#FFFFFF;--radius:4px;--radius-sm:3px;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 6px 18px rgba(0,0,0,.05);
+  --display:'Anton',Impact,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --font:'Work Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+h1,h2,.card-header h2{font-family:var(--display);letter-spacing:.01em}
+.stat-card .sn{font-family:var(--mono)}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--gray-50);color:var(--gray-900);min-height:100vh;line-height:1.6}
+.hero{background:#0A0A0A;color:#F4F4F0;text-align:center;padding:40px 16px 34px;position:relative;overflow:hidden}
+.hero::before{content:'DAYS';position:absolute;top:-.35em;right:-.05em;font-family:var(--display);font-size:min(32vw,220px);color:#F4F4F0;opacity:.045;line-height:1;pointer-events:none;user-select:none;z-index:0}
+.hero-inner{position:relative;max-width:600px;margin:0 auto;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:transparent;border:none;color:var(--primary);padding:0;border-radius:0;font-family:var(--mono);font-size:.72rem;font-weight:600;margin-bottom:14px;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-family:var(--display);font-size:clamp(1.4rem,5.5vw,2.3rem);font-weight:400;letter-spacing:0;text-transform:uppercase;margin-bottom:10px}
+.hero p{font-size:clamp(.9rem,3vw,1.05rem);color:#B9B9B3;opacity:1;max-width:480px;margin:0 auto}
+main{max-width:960px;margin:0 auto;padding:24px 16px 48px;display:flex;flex-direction:column;gap:22px}
+.breadcrumb-nav{max-width:960px;margin:0 auto;padding:0;display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:.78rem;color:var(--gray-500)}
+.breadcrumb-nav a{color:var(--gray-500);text-decoration:none}
+.breadcrumb-nav a:hover{color:var(--primary);text-decoration:underline}
+.breadcrumb-nav .bc-sep{color:var(--gray-400)}
+.breadcrumb-nav .bc-current{color:var(--gray-700);font-weight:600}
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--gray-200)}
+.card-header{background:var(--primary-light);border-bottom:1px solid var(--primary-border);padding:16px 20px 14px}
+.card-header h2{font-size:1.05rem;font-weight:700;color:var(--primary-dark);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{background:var(--primary);color:white;font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:20px;letter-spacing:.3px;text-transform:uppercase}
+.card-body{padding:20px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.field label{font-size:.8rem;font-weight:600;color:var(--gray-700)}
+.field-hint{font-size:.75rem;color:var(--gray-400);margin-top:2px}
+.field-row{display:flex;gap:10px;flex-wrap:wrap}
+.field-row .field{flex:1;min-width:140px;margin-bottom:0}
+input[type=date]{width:100%;height:48px;border:2px solid var(--gray-200);border-radius:var(--radius-sm);padding:0 14px;font-size:1rem;font-family:var(--font);color:var(--gray-900);background:var(--white)}
+input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(229,52,43,.12)}
+.toggle-row{display:flex;gap:6px;margin-bottom:14px;background:var(--gray-100);padding:4px;border-radius:var(--radius-sm)}
+.toggle-btn{flex:1;height:40px;border:none;border-radius:6px;font-family:var(--font);font-size:.82rem;font-weight:600;cursor:pointer;transition:all .15s;background:transparent;color:var(--gray-500)}
+.toggle-btn.active{background:var(--white);color:var(--primary);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.holiday-row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.holiday-row input{flex:1}
+.holiday-del{width:36px;height:42px;border:1px solid var(--gray-200);background:var(--white);border-radius:var(--radius-sm);cursor:pointer;color:var(--gray-500);font-size:1rem;flex-shrink:0}
+.holiday-del:hover{background:#FBEAEA;border-color:#F0C4C4;color:#B91C1C}
+.add-holiday-btn{width:100%;height:40px;border:1.5px dashed var(--gray-200);background:var(--white);border-radius:var(--radius-sm);cursor:pointer;color:var(--primary-dark);font-family:var(--font);font-size:.85rem;font-weight:700;margin-bottom:14px;transition:all .15s}
+.btn-secondary{height:38px;padding:0 16px;background:var(--primary-light);color:var(--primary-dark);border:1.5px solid var(--primary-border);border-radius:var(--radius-sm);font-family:var(--font);font-size:.82rem;font-weight:600;cursor:pointer;transition:all .15s}
+.btn-secondary:hover{background:var(--primary);color:white;border-color:var(--primary)}
+.add-holiday-btn:hover{border-color:var(--primary);background:var(--primary-light)}
+.error-msg{color:#B91C1C;font-size:.8rem;font-weight:600;margin-top:6px;display:none}
+.error-msg.show{display:block}
+.placeholder{text-align:center;padding:28px 16px;color:var(--gray-400)}
+.placeholder .ph-icon{font-size:2.5rem;margin-bottom:10px}
+.placeholder p{font-size:.9rem;line-height:1.5}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:14px}
+.stat-card{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:14px 10px;text-align:center}
+.stat-card .sn{font-size:1.35rem;font-weight:800;color:var(--primary-dark);line-height:1.1;margin-bottom:4px;word-break:break-all}
+.stat-card .sl{font-size:.68rem;font-weight:600;color:var(--gray-500);text-transform:uppercase;letter-spacing:.4px}
+.stat-card.big{grid-column:1/-1;background:linear-gradient(135deg,var(--primary-light),#FFF1F0);padding:18px}
+.stat-card.big .sn{font-size:clamp(1.6rem,5vw,2.4rem)}
+.seo-section{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--gray-200);padding:28px 22px}
+.seo-section h2{font-size:1.2rem;font-weight:700;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--primary);display:inline-block}
+.seo-section h3{font-size:.95rem;font-weight:700;color:var(--primary-dark);margin:20px 0 7px}
+.seo-section p{color:var(--gray-700);font-size:.92rem;line-height:1.75;margin-bottom:8px}
+.related-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.related-link{display:inline-flex;align-items:center;gap:6px;background:var(--primary-light);color:var(--primary-dark);border:1px solid var(--primary-border);border-radius:var(--radius-sm);padding:8px 14px;font-size:.85rem;font-weight:600;text-decoration:none;transition:all .15s}
+.related-link:hover{background:var(--primary);color:#FFFFFF}
+.faq-section{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--gray-200);padding:28px 22px}
+.faq-section h2{font-size:1.2rem;font-weight:700;margin-bottom:18px;padding-bottom:10px;border-bottom:2px solid var(--primary);display:inline-block}
+.faq-item{border-bottom:1px solid var(--gray-100);padding:14px 0}
+.faq-item:last-child{border-bottom:none;padding-bottom:0}
+.faq-q{font-size:.93rem;font-weight:700;margin-bottom:6px;display:flex;gap:10px;align-items:flex-start}
+.faq-q::before{content:'Q';background:var(--primary);color:white;font-size:.7rem;font-weight:800;min-width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:1px;flex-shrink:0}
+.faq-a{font-size:.88rem;color:var(--gray-700);line-height:1.7;padding-left:32px}
+@media(max-width:460px){.stat-grid{grid-template-columns:repeat(2,1fr)}.card-body{padding:14px}}
+@media(min-width:640px){main{padding:28px 24px 60px}}
+[data-theme=dark] body{background:#0A0A0A;color:#F4F4F0}
+[data-theme=dark] .card{background:#131311!important;border-color:#242422!important}
+[data-theme=dark] .card-header{background:rgba(229,52,43,.14)!important;border-bottom-color:#242422!important}
+[data-theme=dark] .card-header h2{color:#FF6B61!important}
+[data-theme=dark] input[type=date]{background:#0A0A0A;border-color:#242422;color:#F4F4F0}
+[data-theme=dark] .toggle-row{background:#0A0A0A}
+[data-theme=dark] .toggle-btn.active{background:#1A1A17;color:#FF6B61}
+[data-theme=dark] .holiday-del{background:#0A0A0A;border-color:#242422;color:#8A8A82}
+[data-theme=dark] .add-holiday-btn{background:#0A0A0A;border-color:#242422;color:#FF6B61}
+[data-theme=dark] .btn-secondary{background:rgba(229,52,43,.14);color:#FF6B61;border-color:rgba(229,52,43,.4)}
+[data-theme=dark] .add-holiday-btn:hover{background:rgba(229,52,43,.1);border-color:var(--primary)}
+[data-theme=dark] .stat-card{background:#0A0A0A!important;border-color:#242422!important}
+[data-theme=dark] .stat-card .sl{color:#8A8A82}
+[data-theme=dark] .placeholder{color:#47473f}
+[data-theme=dark] .seo-section,[data-theme=dark] .faq-section{background:#131311;border-color:#242422}
+[data-theme=dark] .seo-section p,[data-theme=dark] .seo-section h3{color:#B9B9B3}
+[data-theme=dark] .faq-q{color:#F4F4F0}
+[data-theme=dark] .faq-a{color:#B9B9B3}
+[data-theme=dark] .faq-item{border-bottom-color:#242422}
+[data-theme=dark] .related-link{background:rgba(229,52,43,.14);color:#FF6B61;border-color:rgba(229,52,43,.4)}
+[data-theme=dark] .related-link:hover{background:var(--primary);color:#FFFFFF}
+[data-theme=dark] .breadcrumb-nav{color:#8A8A82}
+[data-theme=dark] .breadcrumb-nav a{color:#8A8A82}
+[data-theme=dark] .breadcrumb-nav a:hover{color:#FF6B61}
+[data-theme=dark] .breadcrumb-nav .bc-current{color:#B9B9B3}
+</style>
+<link rel="preload" as="style" href="/header.css">
+<link rel="stylesheet" href="/header.css">
+<script src="/header-loader.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9486293067820183"
+     crossorigin="anonymous"></script>
+<style id="seo-extra">
+.seo-section .answer{font-size:1rem;line-height:1.7;color:var(--gray-900,#0A0A0A);border-left:3px solid #D42E25;padding:4px 0 4px 12px;margin:4px 0 14px}
+.seo-section ul,.seo-section ol{margin:4px 0 12px 22px;color:var(--gray-700,#333);font-size:.92rem;line-height:1.7}
+.seo-section li{margin-bottom:4px}
+.seo-table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:.88rem}
+.seo-table th,.seo-table td{border:1px solid #DADAD3;padding:7px 9px;text-align:left;vertical-align:top}
+.seo-table th{background:#F4F4F0;font-weight:700}
+.seo-scroll{overflow-x:auto}
+[data-theme=dark] .seo-section .answer{color:#F4F4F0}
+[data-theme=dark] .seo-section ul,[data-theme=dark] .seo-section ol{color:#B9B9B3}
+[data-theme=dark] .seo-table th,[data-theme=dark] .seo-table td{border-color:#242422;color:#D8D8D2}
+[data-theme=dark] .seo-table th{background:#1A1A17}
+</style>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Business Days Calculator", "url": "https://thenesttools.com/business-days-calculator/", "description": "Count business days between two dates, or add business days to a date, on a Monday-Friday or Monday-Saturday work week, excluding holidays you enter.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "The Nest Tools", "url": "https://thenesttools.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://thenesttools.com/"}, {"@type": "ListItem", "position": 2, "name": "Age Calculators", "item": "https://thenesttools.com/age-calculator/"}, {"@type": "ListItem", "position": 3, "name": "Business Days Calculator", "item": "https://thenesttools.com/business-days-calculator/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many business days are in a year?", "acceptedAnswer": {"@type": "Answer", "text": "2026 has 261 weekdays from Monday to Friday, and so does 2027, before public holidays are taken off. With a six-day week, Monday to Saturday, there are 313. Subtract your country's public holidays to get the number of actual working days."}}, {"@type": "Question", "name": "How many business days are in a month?", "acceptedAnswer": {"@type": "Answer", "text": "Between 20 and 23 on a Monday to Friday week, depending on the month's length and how its weekends fall. In 2026, February has 20 and July and December have 23. On a six-day week a month has 24 to 27 working days before holidays."}}, {"@type": "Question", "name": "Does the business day count include the start and end dates?", "acceptedAnswer": {"@type": "Answer", "text": "This calculator counts the start date if it is a business day and leaves out the end date, the usual convention for notice periods and delivery times. If you want to include the end date as well, enter the following day as the end date."}}, {"@type": "Question", "name": "What is 10 business days from today?", "acceptedAnswer": {"@type": "Answer", "text": "Use the Add Business Days section: enter today's date and 10. It skips weekends and any holidays you have added. For example, 10 business days after Friday 25 September 2026 is Friday 9 October 2026, two calendar weeks later."}}, {"@type": "Question", "name": "Is Saturday a business day?", "acceptedAnswer": {"@type": "Answer", "text": "In most offices in the US, UK and UAE, no: business days run Monday to Friday. Many businesses in Pakistan and South Asia work on Saturdays, so choose the six-day week option to count Saturday as a working day. Sunday is never counted."}}, {"@type": "Question", "name": "Does the calculator know public holidays?", "acceptedAnswer": {"@type": "Answer", "text": "No, because they differ by country, region and sometimes employer. Add the holiday dates that apply to you in the holidays list and they are excluded from the count. Islamic holidays such as the Eids also move each year with the lunar calendar."}}]}</script>
+<link rel="stylesheet" href="/share/share.css">
+<style id="qa-box">.quick-answer{background:#fff;color:#1a1414;border:1px solid #e6dcdc;border-left:5px solid #E0281E;border-radius:10px;padding:16px 18px;margin:0 0 22px;box-shadow:0 2px 10px rgba(0,0,0,.05)}.quick-answer .qa-label{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#B81D15;margin-bottom:4px}.quick-answer h2{font-size:1.15rem;margin:0 0 8px;line-height:1.3;color:#1a1414}.quick-answer p{margin:0 0 10px;line-height:1.6;color:#2b2222}.quick-answer strong{color:#1a1414}.quick-answer table{width:100%;border-collapse:collapse;font-size:.9rem;margin:4px 0 10px}.quick-answer th,.quick-answer td{border:1px solid #eee;padding:6px 8px;text-align:left;color:#2b2222}.quick-answer th{background:#fbf3f3}.quick-answer .qa-meta{font-size:.78rem;color:#5f6b7a;margin:0}.quick-answer .qa-meta a{color:inherit}[data-theme="dark"] .quick-answer{background:#1c1818;border-color:#3a2c2c;border-left-color:#E0281E}[data-theme="dark"] .quick-answer h2,[data-theme="dark"] .quick-answer strong{color:#f3eeee}[data-theme="dark"] .quick-answer p,[data-theme="dark"] .quick-answer td,[data-theme="dark"] .quick-answer th{color:#d9d4d4}[data-theme="dark"] .quick-answer th{background:#2a2121}[data-theme="dark"] .quick-answer th,[data-theme="dark"] .quick-answer td{border-color:#3a2c2c}[data-theme="dark"] .quick-answer .qa-label{color:#ff6b61}[data-theme="dark"] .quick-answer .qa-meta{color:#a99f9f}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mamoon Raja","jobTitle":"Developer & Technical Architect","worksFor":{"@type":"Organization","name":"The Nest Tools","url":"https://thenesttools.com/"},"url":"https://thenesttools.com/about/#how-we-check"}</script>
+</head>
+<body data-current-page="business-days">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T5TQLG3Q"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div id="nest-header"></div>
+
+<div class="hero">
+  <div class="hero-inner">
+  <div class="hero-badge">Free · No signup · Runs in your browser</div>
+  <h1><span aria-hidden="true">📅</span> Business Days Calculator</h1>
+  <p>Count working days between two dates, with weekends and holidays excluded.</p>
+  </div>
+</div>
+
+<main>
+<nav class="breadcrumb-nav" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep">/</span><span class="bc-current">Business Days Calculator</span></nav>
+<section class="quick-answer" aria-labelledby="qa-title">
+<span class="qa-label">Quick answer</span>
+<h2 id="qa-title">How many business days are in a year?</h2>
+<p><strong>2026 and 2027 each have 261 weekdays</strong> (Monday to Friday) before public holidays. With a six-day week (Monday to Saturday) there are 313. Subtract your country's public holidays for actual working days. A typical month has about <strong>21&ndash;22</strong> business days.</p>
+<p class="qa-meta">Checked December 2026 &middot; Source: Gregorian calendar count</p>
+</section>
+
+
+<div class="card">
+  <div class="card-header"><h2>Count Business Days <span class="badge">Calculate</span></h2></div>
+  <div class="card-body">
+    <div class="field-row">
+      <div class="field">
+        <label for="startDate">Start date</label>
+        <input type="date" id="startDate" oninput="calcBizDays()">
+      </div>
+      <div class="field">
+        <label for="endDate">End date</label>
+        <input type="date" id="endDate" oninput="calcBizDays()">
+        <div class="field-hint">The end date itself is not counted (exclusive end).</div>
+      </div>
+    </div>
+    <div class="toggle-row">
+      <button type="button" class="toggle-btn active" id="week5" onclick="setWeek(false)">5-Day Week (Mon–Fri)</button>
+      <button type="button" class="toggle-btn" id="week6" onclick="setWeek(true)">6-Day Week (Mon–Sat)</button>
+    </div>
+    <div class="field">
+      <label>Holidays to exclude (optional)</label>
+      <div id="holidaysWrap"></div>
+      <button type="button" class="add-holiday-btn" onclick="addHoliday()">+ Add a holiday date</button>
+    </div>
+    <div class="error-msg" id="err">Please enter a valid start date and an end date on or after it.</div>
+
+    <div id="placeholderBox" class="placeholder">
+      <div class="ph-icon">📅</div>
+      <p>Enter a start and end date above.</p>
+    </div>
+
+    <div id="resultBox" style="display:none">
+      <div class="stat-grid">
+        <div class="stat-card big"><div class="sn" id="rBizDays">—</div><div class="sl">Business Days</div></div>
+        <div class="stat-card"><div class="sn" id="rCalDays">—</div><div class="sl">Total Calendar Days</div></div>
+        <div class="stat-card"><div class="sn" id="rExcluded">—</div><div class="sl">Weekends + Holidays Excluded</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header"><h2>Add Business Days to a Date <span class="badge">Calculate</span></h2></div>
+  <div class="card-body">
+    <p style="font-size:.85rem;color:var(--gray-500);margin-bottom:14px">For shipping estimates, deadlines, or "X business days from today" style questions, this uses the same 5-day/6-day week and holiday settings as the calculator above.</p>
+    <div class="field">
+      <label for="addFromDate">Starting date</label>
+      <input type="date" id="addFromDate" oninput="calcAddBizDays()">
+    </div>
+    <div class="preset-row" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+      <button type="button" class="btn-secondary" onclick="setAddDays(5)">5 days</button>
+      <button type="button" class="btn-secondary" onclick="setAddDays(10)">10 days</button>
+      <button type="button" class="btn-secondary" onclick="setAddDays(15)">15 days</button>
+      <button type="button" class="btn-secondary" onclick="setAddDays(30)">30 days</button>
+    </div>
+    <div class="field">
+      <label for="addDaysN">Number of business days to add</label>
+      <input type="number" id="addDaysN" min="1" max="1000" placeholder="e.g. 10" oninput="calcAddBizDays()">
+    </div>
+    <div class="field-hint" style="margin-bottom:10px">Uses the same work-week and holiday settings selected above. Counting starts the day after your starting date.</div>
+    <div class="error-msg" id="addErr">Please enter a valid starting date and a number of business days (1 or more).</div>
+    <div id="addResultBox" style="display:none;background:var(--primary-light);border:1.5px solid var(--primary-border);border-radius:var(--radius-sm);padding:16px 18px">
+      <div style="font-size:.72rem;font-weight:700;color:var(--primary-dark);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Resulting Date</div>
+      <div id="addResultDate" style="font-size:1.4rem;font-weight:800;color:var(--primary-dark)">—</div>
+    </div>
+  </div>
+</div>
+
+<div class="seo-section">
+  <h2>Related Tools</h2>
+  <div class="related-links">
+    <a href="/age-on-date-calculator/" class="related-link">🕰️ Age on a Future Date</a>
+    <a href="/overtime-calculator/" class="related-link">⏱️ Overtime Calculator</a>
+    <a href="/attendance-calculator/" class="related-link">✅ Attendance Calculator</a>
+    <a href="/finance-converter/" class="related-link">💱 Salary to Hourly Converter</a>
+    <a href="/planner/daily-planner/" class="related-link">🗓️ Daily Planner</a>
+    <a href="/birthday-countdown/" class="related-link">🎉 Birthday Countdown</a>
+  </div>
+
+<!-- SEO CONTENT START -->
+<!-- Monthly counts computed in Python for 2026 (weekdays Mon-Fri / Mon-Sat), before public holidays. Verified in the tool:
+ 5 Jan -> 12 Jan 2026 = 5 business days (end date excluded); 25 Sep 2026 + 10 business days = Fri 9 Oct 2026. -->
+</div>
+<div class="seo-section">
+  <h2>How Many Business Days Are Between Two Dates?</h2>
+  <p class="answer">Count every day from the start date up to the end date, then remove weekends and public holidays. From Monday 5 January to Monday 12 January 2026 there are 5 business days. A normal month has 20 to 23 weekdays, and 2026 has 261 weekdays before holidays. Enter your dates for the exact count.</p>
+
+  <h3>How to Use the Business Days Calculator</h3>
+  <ol>
+    <li>Enter a <strong>start date</strong> and an <strong>end date</strong>. The end date itself isn't counted.</li>
+    <li>Choose a <strong>5-day week</strong> (Monday to Friday) or a <strong>6-day week</strong> (Monday to Saturday).</li>
+    <li>Add any <strong>public holidays</strong> or days off to exclude.</li>
+    <li>To find a deadline, use <strong>Add Business Days to a Date</strong>: 10 business days after Friday 25 September 2026 is <strong>Friday 9 October 2026</strong>.</li>
+  </ol>
+
+  <h2>Working Days per Month in 2026</h2>
+  <div class="seo-scroll"><table class="seo-table">
+    <thead><tr><th>Month</th><th>Mon–Fri</th><th>Mon–Sat</th></tr></thead>
+    <tbody>
+      <tr><td>January</td><td>22</td><td>27</td></tr><tr><td>February</td><td>20</td><td>24</td></tr>
+      <tr><td>March</td><td>22</td><td>26</td></tr><tr><td>April</td><td>22</td><td>26</td></tr>
+      <tr><td>May</td><td>21</td><td>26</td></tr><tr><td>June</td><td>22</td><td>26</td></tr>
+      <tr><td>July</td><td>23</td><td>27</td></tr><tr><td>August</td><td>21</td><td>26</td></tr>
+      <tr><td>September</td><td>22</td><td>26</td></tr><tr><td>October</td><td>22</td><td>27</td></tr>
+      <tr><td>November</td><td>21</td><td>25</td></tr><tr><td>December</td><td>23</td><td>27</td></tr>
+      <tr><td><strong>Year</strong></td><td><strong>261</strong></td><td><strong>313</strong></td></tr>
+    </tbody>
+  </table></div>
+  <p>These counts are before public holidays, which differ by country and region. Subtract your local holidays, or add them in the calculator. 2027 also has 261 weekdays.</p>
+
+  <h2>How It's Calculated</h2>
+  <p>The calculator checks each day from the start date up to, but not including, the end date. A day counts unless it's a weekend day for your chosen week or matches a holiday you added. Excluding the end date is the usual convention for notice periods and delivery estimates. If you need it included, set the end date one day later.</p>
+
+  <h2>5-Day vs 6-Day Work Weeks</h2>
+  <p>Most offices in the US, UK and UAE work Monday to Friday. Many shops, factories and private firms in Pakistan and South Asia work Monday to Saturday, so the 6-day option counts Saturdays as business days. The calculator doesn't cover a Friday–Saturday weekend, used in Saudi Arabia and some other countries.</p>
+
+  <h2>When You Need a Business Day Count</h2>
+  <ul>
+    <li><strong>Deadlines:</strong> "within 10 business days" for refunds, replies or delivery.</li>
+    <li><strong>Notice periods and leave:</strong> how many working days an absence takes.</li>
+    <li><strong>Invoices and payments:</strong> payment terms counted in working days. Create one with the <a href="/invoice-generator/">invoice generator</a>.</li>
+    <li><strong>Payroll:</strong> working days in a month for daily-wage and overtime calculations; see the <a href="/overtime-calculator/">overtime calculator</a>.</li>
+  </ul>
+  <p>For how many hours that works out to, see the <a href="/finance-converter/">salary to hourly converter</a>. To see how old someone will be on a deadline date, use the <a href="/age-on-date-calculator/">age on a date calculator</a>.</p>
+</div>
+
+
+
+<!-- NT-GUIDE -->
+<div class="seo-section">
+<h2>How the Business Days Calculator Saves You Time</h2>
+<p>Counting working days on a calendar and crossing out weekends and holidays is slow and error-prone across months. Enter two dates and the business days appear, with holidays removed.</p>
+</div>
+<!-- /NT-GUIDE -->
+
+<!-- NT-POSTS -->
+<div class="seo-section">
+<h2>Guides and Articles</h2>
+<p>Read more about this topic on our blog:</p>
+<ul>
+  <li><a href="https://thenesttools.com/blog/how-many-work-hours-in-a-year/">How Many Work Hours Are in a Year? (2026 and 2027, US and UK)</a></li>
+  <li><a href="https://thenesttools.com/blog/how-many-business-days-in-2027/">How Many Business Days Are in 2027? (US and UK, Month by Month)</a></li>
+</ul>
+<p><a href="https://thenesttools.com/blog/">See all articles</a></p>
+</div>
+<!-- /NT-POSTS -->
+
+<!-- FAQ SECTION -->
+<div class="faq-section">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item">
+    <h3 class="faq-q">How many business days are in a year?</h3>
+    <div class="faq-a">2026 has 261 weekdays from Monday to Friday, and so does 2027, before public holidays are taken off. With a six-day week, Monday to Saturday, there are 313. Subtract your country's public holidays to get the number of actual working days.</div>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">How many business days are in a month?</h3>
+    <div class="faq-a">Between 20 and 23 on a Monday to Friday week, depending on the month's length and how its weekends fall. In 2026, February has 20 and July and December have 23. On a six-day week a month has 24 to 27 working days before holidays.</div>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">Does the business day count include the start and end dates?</h3>
+    <div class="faq-a">This calculator counts the start date if it is a business day and leaves out the end date, the usual convention for notice periods and delivery times. If you want to include the end date as well, enter the following day as the end date.</div>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">What is 10 business days from today?</h3>
+    <div class="faq-a">Use the Add Business Days section: enter today's date and 10. It skips weekends and any holidays you have added. For example, 10 business days after Friday 25 September 2026 is Friday 9 October 2026, two calendar weeks later.</div>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">Is Saturday a business day?</h3>
+    <div class="faq-a">In most offices in the US, UK and UAE, no: business days run Monday to Friday. Many businesses in Pakistan and South Asia work on Saturdays, so choose the six-day week option to count Saturday as a working day. Sunday is never counted.</div>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">Does the calculator know public holidays?</h3>
+    <div class="faq-a">No, because they differ by country, region and sometimes employer. Add the holiday dates that apply to you in the holidays list and they are excluded from the count. Islamic holidays such as the Eids also move each year with the lunar calendar.</div>
+  </div>
+</div>
+
+<p class="last-updated" style="font-size:.78rem;color:#5f6b7a;text-align:center;margin:18px 0 4px">Last updated: December 2026</p>
+</main>
+
+<style>
+.ntf-wrap{background:#0A0A0A;padding:40px 20px 24px;font-family:'Work Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+.ntf-inner{max-width:1100px;margin:0 auto}
+.ntf-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.2fr;gap:28px;margin-bottom:28px}
+@media(max-width:700px){.ntf-grid{grid-template-columns:1fr;gap:24px}}
+.ntf-brand{font-size:18px;font-weight:800;color:#FFFFFF;margin-bottom:14px;letter-spacing:-.3px}
+.ntf-col h3{font-size:13px;font-weight:700;color:#FFFFFF;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px}
+.ntf-col a{display:block;color:#8A8A82;text-decoration:none;font-size:14px;margin-bottom:9px;transition:color .2s}
+.ntf-col a:hover{color:#FFFFFF}
+.ntf-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;text-align:center}
+.ntf-copy{color:#8A8A82;font-size:13px;margin-bottom:8px}
+.ntf-linkrow{font-size:13px;margin-bottom:10px}
+.ntf-linkrow a{color:#FF6B61;text-decoration:none}
+.ntf-linkrow a:hover{text-decoration:underline}
+.ntf-linkrow .sep{color:#8A8A82;padding:0 6px}
+.ntf-disclaimer{color:#8A8A82;font-size:12px;max-width:640px;margin:0 auto;line-height:1.6}
+</style>
+<div class="nest-byline" style="max-width:960px;margin:0 auto 20px;padding:10px 16px;font-size:.8rem;color:#65655d;text-align:center;line-height:1.5;border-top:1px solid #D9D9D2">Reviewed by <a href="/about/#how-we-check" style="color:#D42E25;font-weight:600;text-decoration:none">Mamoon Raja</a> (Developer &amp; Technical Architect) &middot; Last reviewed: December 2026 &middot; <a href="/about/#editorial-standards" style="color:#D42E25;text-decoration:none">Editorial standards</a></div>
+<footer class="ntf-wrap">
+  <div class="ntf-inner">
+    <div class="ntf-grid">
+      <div class="ntf-col">
+        <div class="ntf-brand">The Nest Tools</div>
+        <a href="https://www.facebook.com/thenesttools" target="_blank" rel="noopener">Facebook Page</a>
+        <a href="https://www.instagram.com/thenesttools/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://x.com/hamzaraja4680" target="_blank" rel="noopener">X (Twitter)</a>
+        <a href="/blog/picks/">Products We Recommend</a>
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/blog/">Blog &amp; Articles</a>
+        <a href="/sitemap/">Sitemap</a>
+      </div>
+      <div class="ntf-col">
+        <h3>Legal</h3>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Service</a>
+        <a href="/disclaimer/">Disclaimer</a>
+        <a href="/contact/">Contact</a>
+      </div>
+      <div class="ntf-col">
+        <h3>Resources</h3>
+        <a href="/sitemap/">HTML Sitemap</a>
+        <a href="/blog/">Latest Articles</a>
+        <a href="/services/">Services</a>
+        <a href="/contact/">Support</a>
+      </div>
+      <div class="ntf-col">
+        <h3>Regional Tools</h3>
+        <a href="/salary-tax-calculator/">Income Tax (PK)</a>
+        <a href="/freelancer-tax-calculator/">Freelancer Tax (PSEB)</a>
+        <a href="/electricity-bill-calculator/">Electricity Bill (PK)</a>
+        <a href="/punjab-token-tax-calculator/">Punjab Token Tax</a>
+        <a href="/daraz-commission-calculator/">Daraz Commission</a>
+        <a href="/zakat-calculator/">Zakat Calculator (PK)</a>
+        <a href="/gratuity-calculator/">Gratuity (PK)</a>
+        <a href="/provident-fund-calculator/">Provident Fund (PK)</a>
+        <a href="/overtime-calculator/">Overtime (PK)</a>
+        <a href="/css-age-limit-calculator/">CSS Age Limit</a>
+        <a href="/marla-to-square-feet/">Marla to Sq Ft</a>
+        <a href="/tola-to-gram/">Tola to Gram</a>
+        <a href="/uae-gratuity-calculator/">UAE Gratuity</a>
+      </div>
+    </div>
+    
+    <div class="ntf-bottom">
+      <div class="ntf-copy">&copy; <span class="ntf-year"></span> The Nest Tools — Free Online Calculators &amp; Guides. All Rights Reserved.</div>
+      <div class="ntf-linkrow">
+        <a href="/about/">About</a><span class="sep">|</span>
+        <a href="/privacy/">Privacy</a><span class="sep">|</span>
+        <a href="/terms/">Terms</a><span class="sep">|</span>
+        <a href="/disclaimer/">Disclaimer</a><span class="sep">|</span>
+        <a href="/contact/">Contact</a><span class="sep">|</span>
+        <a href="/sitemap/">Sitemap</a>
+      </div>
+      <div class="ntf-disclaimer">All calculators are for informational purposes only.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.ntf-year').forEach(function(el){el.textContent=new Date().getFullYear();});
+(function(){const d=localStorage.getItem('nestDark');if(d==='1'){document.documentElement.setAttribute('data-theme','dark');}})();
+
+let sixDayWeek = false;
+let holidayId = 0;
+const holidays = [];
+
+function local(str){ const [y,m,d]=str.split('-').map(Number); return new Date(y,m-1,d); }
+
+function setWeek(isSix){
+  sixDayWeek = isSix;
+  document.getElementById('week5').classList.toggle('active', !isSix);
+  document.getElementById('week6').classList.toggle('active', isSix);
+  calcBizDays();
+  calcAddBizDays();
+}
+
+function addHoliday(){
+  const id = holidayId++;
+  holidays.push({id, date: ''});
+  renderHolidays();
+}
+
+function removeHoliday(id){
+  const idx = holidays.findIndex(h => h.id === id);
+  if(idx > -1) holidays.splice(idx, 1);
+  renderHolidays();
+}
+
+function updateHoliday(id, value){
+  const h = holidays.find(h => h.id === id);
+  if(h) h.date = value;
+  calcBizDays();
+  calcAddBizDays();
+}
+
+function renderHolidays(){
+  const wrap = document.getElementById('holidaysWrap');
+  wrap.innerHTML = holidays.map(h => `
+    <div class="holiday-row" data-id="${h.id}">
+      <input type="date" value="${h.date}" oninput="updateHoliday(${h.id}, this.value)">
+      <button type="button" class="holiday-del" onclick="removeHoliday(${h.id})" aria-label="Remove">✕</button>
+    </div>
+  `).join('');
+  calcBizDays();
+  calcAddBizDays();
+}
+
+function calcBizDays(){
+  const startStr = document.getElementById('startDate').value;
+  const endStr = document.getElementById('endDate').value;
+  const err = document.getElementById('err');
+  const placeholderBox = document.getElementById('placeholderBox');
+  const resultBox = document.getElementById('resultBox');
+
+  if(startStr === '' || endStr === ''){
+    err.classList.remove('show');
+    placeholderBox.style.display = '';
+    resultBox.style.display = 'none';
+    return;
+  }
+
+  const start = local(startStr);
+  const end = local(endStr);
+
+  if(isNaN(start) || isNaN(end) || end < start){
+    err.classList.add('show');
+    placeholderBox.style.display = 'none';
+    resultBox.style.display = 'none';
+    return;
+  }
+  err.classList.remove('show');
+  placeholderBox.style.display = 'none';
+  resultBox.style.display = '';
+
+  const holidaySet = new Set(holidays.filter(h => h.date).map(h => local(h.date).toDateString()));
+  const calDays = Math.round((end - start) / 86400000);
+  let bizDays = 0;
+  const cur = new Date(start);
+  while(cur < end){
+    const day = cur.getDay();
+    const isWeekend = sixDayWeek ? day === 0 : (day === 0 || day === 6);
+    if(!isWeekend && !holidaySet.has(cur.toDateString())) bizDays++;
+    cur.setDate(cur.getDate() + 1);
+  }
+
+  document.getElementById('rBizDays').textContent = bizDays.toLocaleString();
+  document.getElementById('rCalDays').textContent = calDays.toLocaleString();
+  document.getElementById('rExcluded').textContent = (calDays - bizDays).toLocaleString();
+}
+
+function setAddDays(n){
+  document.getElementById('addDaysN').value = n;
+  calcAddBizDays();
+}
+
+function calcAddBizDays(){
+  const fromStr = document.getElementById('addFromDate').value;
+  const nStr = document.getElementById('addDaysN').value;
+  const err = document.getElementById('addErr');
+  const resultBox = document.getElementById('addResultBox');
+  const n = parseInt(nStr);
+
+  if(fromStr === '' || nStr === ''){
+    err.classList.remove('show');
+    resultBox.style.display = 'none';
+    return;
+  }
+
+  const from = local(fromStr);
+  if(isNaN(from) || isNaN(n) || n < 1){
+    err.classList.add('show');
+    resultBox.style.display = 'none';
+    return;
+  }
+  err.classList.remove('show');
+
+  const holidaySet = new Set(holidays.filter(h => h.date).map(h => local(h.date).toDateString()));
+  let cur = new Date(from);
+  let counted = 0;
+  while(counted < n){
+    cur.setDate(cur.getDate() + 1);
+    const day = cur.getDay();
+    const isWeekend = sixDayWeek ? day === 0 : (day === 0 || day === 6);
+    if(!isWeekend && !holidaySet.has(cur.toDateString())) counted++;
+  }
+
+  document.getElementById('addResultDate').textContent = cur.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  resultBox.style.display = 'block';
+}
+
+(function(){
+  const today = new Date();
+  const iso = today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+  const addFromEl = document.getElementById('addFromDate');
+  if(addFromEl) addFromEl.value = iso;
+})();
+</script>
+<script src="/result-tools.js" defer></script>
+<!-- share-bar -->
+<script>window.NEST_RESULT = {"fields":{"from":["startDate","date"],"to":["endDate","date"]},"calc":"calcBizDays"};</script>
+<script src="/share/share.js"></script>
+<script src="/share/result-link.js"></script>
+<!-- share-bar --> end
+</body></html>
