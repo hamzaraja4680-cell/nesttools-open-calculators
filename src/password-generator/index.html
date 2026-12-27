@@ -798,12 +798,6 @@ function copyBulk(){
   navigator.clipboard.writeText(txt).then(()=>showToast('All passwords copied!'));
 }
 
-function copyBulk(){
-  const txt=document.getElementById('bulkOutput').value;
-  if(!txt){showToast('Generate passwords first.');return;}
-  navigator.clipboard.writeText(txt).then(()=>showToast('All passwords copied!'));
-}
-
 // ── CUSTOM TEXT PASSWORD ──
 let currentCmode = 'leet';
 
@@ -842,9 +836,9 @@ function generateFromText() {
   } else if (currentCmode === 'initials') {
     // Take first letter of each word + add numbers + symbols
     const words = text.trim().split(/\s+/);
-    const initials = words.map(w => {
+    const initials = words.map((w, i) => {
       const c = w[0];
-      return Math.random()>.5 ? c.toUpperCase() : c.toLowerCase();
+      return i % 2 === 0 ? c.toUpperCase() : c.toLowerCase();
     }).join('');
     const nums = text.replace(/\D/g,'').slice(0,4) || String(text.length * 7).slice(0,3);
     const syms = ['!','@','#','$','%','&','*'][text.length % 7];
@@ -895,11 +889,6 @@ function copyCustom() {
   const pwd = document.getElementById('customResult').value;
   if (!pwd) return;
   navigator.clipboard.writeText(pwd).then(() => showToast('Password copied!'));
-}
-
-function toggleFaq(btn){
-  const item=btn.closest('.faq-item');
-  item.classList.toggle('open');
 }
 
 function showToast(msg){
